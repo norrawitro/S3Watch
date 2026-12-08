@@ -438,7 +438,7 @@ static void doUpdate() {
                   : (wifiTry(WIFI_SSID2, WIFI_PASS2) || wifiTry(WIFI_SSID, WIFI_PASS));
   }
   if (!ok) otaSay("WiFi failed (secrets.h?)");
-  else if (otaPull(otaSay, otaProg)) { delay(800); ESP.restart(); }
+  else if (otaUpdate(otaSay, otaProg)) { delay(800); ESP.restart(); }
   WiFi.disconnect(true); WiFi.mode(WIFI_OFF);
   delay(2500);
   ESP.restart();                         // เริ่มใหม่ให้ระบบเสียงกลับมาปกติ

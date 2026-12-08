@@ -1140,7 +1140,7 @@ void runPull() {
   wkw.paused = true;
   for (int i = 0; i < 30 && !wkw.idle; i++) delay(100);
   Serial.printf("OTA: free heap %u (largest %u)\n", ESP.getFreeHeap(), heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
-  bool ok = otaPull(pullSay, pullProgress);
+  bool ok = otaUpdate(pullSay, pullProgress);
   wkw.paused = false;
   if (ok) {
     Serial.flush();
